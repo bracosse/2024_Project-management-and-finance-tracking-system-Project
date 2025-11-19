@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+
+{% block title %}Reporting{% endblock %}
+
+{% block content %}
+    <h1>Reporting</h1>
+
+    <h2>Monthly Report</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Month</th>
+                <th>Income</th>
+                <th>Expenses</th>
+                 <th>Profit</th>
+            </tr>
+        </thead>
+        <tbody id="monthly-table-body">
+
+        </tbody>
+    </table>
+
+      <h2>Yearly Report</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Year</th>
+                <th>Income</th>
+                <th>Expenses</th>
+                 <th>Profit</th>
+            </tr>
+        </thead>
+        <tbody id="yearly-table-body">
+
+        </tbody>
+    </table>
+       <h2>Project Based Report</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Project Name</th>
+                <th>Income</th>
+                <th>Expenses</th>
+                 <th>Profit</th>
+            </tr>
+        </thead>
+        <tbody id="project-based-table-body">
+
+        </tbody>
+    </table>
+       <h2>Forecasting Report</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Month</th>
+                <th>Income</th>
+                 <th>Expenses</th>
+                 <th>Profit</th>
+            </tr>
+        </thead>
+        <tbody id="forecast-table-body">
+
+        </tbody>
+    </table>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const fetchReportingData = async () => {
+    console.log("Fetching data") // <--- ADD THIS LINE HERE
+    try {
+        const response = await fetch('/api/report-data')
+          if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+        const data = await response.json()
+
+            const monthlyTableBody = document.getElementById('monthly-table-body')
+             data.monthly_data.forEach(item => {
+                  const row = document.createElement('tr')
+                     const month = document.createElement('td')
+                    month.textContent = item.month
+                      const income = document.createElement('td')
+                    income.textContent = item.income
+                    const expenses = document.createElement('td')
+                    expenses.textContent = item.expenses
+                     const profit = document.createElement('td')
+                    profit.textContent = item.profit
+                    row.appendChild(month)
+                    row.appendChild(income)
+                      row.appendChild(expenses)
+                       row.appendChild(profit)
+                    monthlyTableBody.appendChild(row)
+                })
+
+                const yearlyTableBody = document.getElementById('yearly-table-body')
+                 data.yearly_data.forEach(item => {
+                      const row = document.createElement('tr')
+                         const year = document.createElement('td')
+                        year.textContent = item.year
+                          const income = document.createElement('td')
+                        income.textContent = item.income
+                         const expenses = document.createElement('td')
+                    expenses.textContent = item.expenses
+                     const profit = document.createElement('td')
+                    profit.textContent = item.profit
+                        row.appendChild(year)
+                      row.appendChild(income)
+                         row.appendChild(expenses)
+                          row.appendChild(profit)
+                        yearlyTableBody.appendChild(row)
+                    })
+                      const projectBasedTableBody = document.getElementById('project-based-table-body')
+                 data.project_based_data.forEach(item => {
+                      const row = document.createElement('tr')
+                         const projectName = document.createElement('td')
+                         projectName.textContent = item.project_name
+                          const income = document.createElement('td')
+                        income.textContent = item.income
+                         const expenses = document.createElement('td')
+                    expenses.textContent = item.expenses
+                     const profit = document.createElement('td')
+                    profit.textContent = item.profit
+                        row.appendChild(projectName)
+                      row.appendChild(income)
+                         row.appendChild(expenses)
+                          row.appendChild(profit)
+                        projectBasedTableBody.appendChild(row)
+                    })
+                       const forecastTableBody = document.getElementById('forecast-table-body')
+                 data.forecast_report.forEach(item => {
+                      const row = document.createElement('tr')
+                         const month = document.createElement('td')
+                        month.textContent = item.month
+                          const income = document.createElement('td')
+                        income.textContent = item.income
+                         const expenses = document.createElement('td')
+                    expenses.textContent = item.expenses
+                     const profit = document.createElement('td')
+                    profit.textContent = item.profit
+                        row.appendChild(month)
+                      row.appendChild(income)
+                         row.appendChild(expenses)
+                          row.appendChild(profit)
+                      forecastTableBody.appendChild(row)
+                    })
+
+
+    } catch(e) {
+    console.log(e)
+    }
+
+}
+ fetchReportingData()
+</script>
+{% endblock %}

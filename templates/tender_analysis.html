@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Tender Analysis{% endblock %}
+
+{% block content %}
+    <h1>Tender Analysis</h1>
+    <form id="tender-form" method="post">
+        <div class="mb-3">
+            <label for="tender_text" class="form-label">Tender Document</label>
+            <textarea class="form-control" id="tender_text" name="tender_text" rows="5" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Analyze Tender</button>
+    </form>
+
+    <div id="analysis-result" class="mt-4" style="white-space: pre-line;"></div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const form = document.getElementById('tender-form');
+    const resultDiv = document.getElementById('analysis-result');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+         resultDiv.innerHTML = "Analyzing...";
+        const formData = new FormData(form);
+
+        try {
+            const response = await fetch('/api/analyze-tender', {
+                method: 'POST',
+                body: formData
+            });
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+              }
+             const data = await response.json();
+             resultDiv.textContent = data.analysis
+        } catch (error) {
+            console.error('Error analyzing tender:', error);
+            resultDiv.textContent = "Error analyzing the tender. Please try again."
+        }
+    });
+</script>
+{% endblock %}

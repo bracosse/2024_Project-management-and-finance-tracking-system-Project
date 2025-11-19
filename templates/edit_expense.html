@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Expense{% endblock %}
+
+{% block content %}
+    <h1>Edit Expense</h1>
+    <form method="post">
+         <div class="mb-3">
+            <label for="type" class="form-label">Expense Type</label>
+            <input type="text" class="form-control" id="type" name="type" value="{{ expense.type }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="date" class="form-label">Date</label>
+            <input type="date" class="form-control" id="date" name="date" value="{{ expense.date }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="amount" class="form-label">Amount</label>
+            <input type="number" class="form-control" id="amount" name="amount" value="{{ expense.amount }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="currency" class="form-label">Currency</label>
+             <select class="form-select" id="currency" name="currency" required>
+                <option value="PLN" {% if expense.currency == "PLN" %}selected{% endif %}>PLN</option>
+                <option value="EUR" {% if expense.currency == "EUR" %}selected{% endif %}>EUR</option>
+                <option value="USD" {% if expense.currency == "USD" %}selected{% endif %}>USD</option>
+                <option value="GBP" {% if expense.currency == "GBP" %}selected{% endif %}>GBP</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Update Expense</button>
+    </form>
+{% endblock %}

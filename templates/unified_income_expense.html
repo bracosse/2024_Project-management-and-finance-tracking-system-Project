@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}Unified Income/Expense List{% endblock %}
+
+{% block content %}
+    <h1>Unified Income/Expense List</h1>
+        <input type="text" id="search-input" placeholder="Search..." class="form-control mb-3">
+        <table class="table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Project</th>
+                <th>Type</th>
+                <th>Amount</th>
+                  <th>Currency</th>
+                <th>Source</th>
+            </tr>
+        </thead>
+        <tbody id="data-table-body">
+            
+        </tbody>
+    </table>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const fetchUnifiedData = async () => {
+    try {
+        const response = await fetch('/api/unified-data')
+          if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+        const data = await response.json()
+          
+          const searchInput = document.getElementById('search-input');
+        const tableBody = document.getElementById('data-table-body');
+       
+         const renderTable = (filteredData) => {
+             tableBody.innerHTML = '';
+            filteredData.forEach(item => {
+              const row = document.createElement('tr')
+                 const date = document.createElement('td')
+                date.textContent = item.date
+                  const project = document.createElement('td')
+                project.textContent = item.project_name
+                  const type = document.createElement('td')
+                type.textContent = item.type
+                  const amount = document.createElement('td')
+                amount.textContent = item.amount
+                   const currency = document.createElement('td')
+                currency.textContent = item.currency
+                 const source = document.createElement('td')
+                source.textContent = item.source
+
+                row.appendChild(date)
+                  row.appendChild(project)
+                row.appendChild(type)
+                  row.appendChild(amount)
+                  row.appendChild(currency)
+                row.appendChild(source)
+               tableBody.appendChild(row)
+           })
+         }
+
+        renderTable(data)
+
+            searchInput.addEventListener('input', (event) => {
+                const searchTerm = event.target.value.toLowerCase();
+                  const filteredData = data.filter(item => {
+                        return (
+                              item.date && item.date.toLowerCase().includes(searchTerm) ||
+                                item.project_name && item.project_name.toLowerCase().includes(searchTerm) ||
+                                 item.type && item.type.toLowerCase().includes(searchTerm) ||
+                                  item.amount && item.amount.toString().toLowerCase().includes(searchTerm) ||
+                                   item.currency && item.currency.toLowerCase().includes(searchTerm) ||
+                                    item.source && item.source.toLowerCase().includes(searchTerm)
+                                  )
+                   });
+             renderTable(filteredData);
+            });
+    } catch(e) {
+    console.log(e)
+    }
+
+}
+ fetchUnifiedData()
+</script>
+{% endblock %}

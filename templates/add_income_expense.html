@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Add {{ action }}{% endblock %}
+
+{% block content %}
+    <h1>Add {{ action }}</h1>
+    <form method="post">
+         <div class="mb-3">
+            <label for="type" class="form-label">{{ action }} Type</label>
+            <input type="text" class="form-control" id="type" name="type" required>
+        </div>
+        <div class="mb-3">
+            <label for="date" class="form-label">Date</label>
+            <input type="date" class="form-control" id="date" name="date" required>
+        </div>
+        <div class="mb-3">
+            <label for="amount" class="form-label">Amount</label>
+            <input type="number" class="form-control" id="amount" name="amount" required>
+        </div>
+        <div class="mb-3">
+            <label for="currency" class="form-label">Currency</label>
+            <select class="form-select" id="currency" name="currency" required>
+                <option value="PLN">PLN</option>
+                <option value="EUR">EUR</option>
+                 <option value="USD">USD</option>
+                <option value="GBP">GBP</option>
+                
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="invoice_id" class="form-label">Invoice Number/Link</label>
+            <input type="text" class="form-control" id="invoice_id" name="invoice_id">
+        </div>
+        <button type="submit" class="btn btn-primary">Add {{ action }}</button>
+    </form>
+{% endblock %}
